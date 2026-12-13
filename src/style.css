@@ -5,3 +5,15 @@
 :root[data-ui=dark]{color-scheme:dark;--bg:#141d19;--paper:#1d2822;--ink:#edf1e7;--muted:#a0b1a5;--line:#36483c;--accent:#8ac8a1;--soft:#2b4133;--shadow:0 14px 38px #0003}:root[data-ui=dark] button.primary{color:#14261b}
 @keyframes arrive{from{transform:rotateY(80deg) scale(.85)}to{transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}:root[data-motion=off] *{animation:none!important;transition:none!important}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.intro .pill{display:none}.rail{grid-template-columns:1fr 1fr}.rail>.panel:first-child{grid-column:1/-1}main{max-width:720px}.board-wrap{padding:12px}}@media(max-width:520px){main{padding:24px 12px}.topbar-inner{padding:12px}.top-links{gap:.7rem;font-size:.75rem}.intro{margin-bottom:20px}.rail{grid-template-columns:1fr}.player{padding:10px;gap:8px}.player .disc{width:28px;height:28px}.player strong{font-size:.85rem}.score{font-size:1.7rem}.panel-body{padding:16px}.panel-head{padding:16px}.board-wrap{padding:9px;border-radius:12px}.toolbar button{padding:.6rem .5rem;font-size:.85rem}.footer{font-size:.75rem}.brand{font-size:1.12rem}.coordinate{font-size:8px}.board{gap:1px}}
+
+/* Palette and contrast options follow Mitchell D Chess. */
+input[type=color]{min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:4px;cursor:pointer}
+.disc.p1,.disc.red{background-color:var(--piece0,#262321);background-image:radial-gradient(ellipse at 35% 18%,#ffffff35,transparent 65%);color:var(--piece0-line,#fff);border:2px solid var(--piece0-line,#fff)}
+.disc.p2,.disc.black{background-color:var(--piece1,#fbfaf5);background-image:radial-gradient(ellipse at 35% 18%,#ffffff35,transparent 65%);color:var(--piece1-line,#000);border:2px solid var(--piece1-line,#000)}
+.board.checkers .cell.light{background:var(--sq-light,#eeeed2)}
+.cell.valid::after{border:2px solid #15382b;background:#ffda7c;box-shadow:0 0 0 1px #fff8}
+:root[data-lastmove=off] .cell.last::before{display:none}
+:root[data-flipped=true] .board{transform:rotate(180deg)}
+:root[data-flipped=true] .board .cell{transform:rotate(180deg)}
+
+.coordinate{background:#10261dbb;color:#fff;border-radius:2px;padding:0 2px;}

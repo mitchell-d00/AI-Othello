@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),test=require('node:test');
+const C=require('../src/comfort.js');
+test('Chess palettes include its ten exact board pairs and seven piece sets',()=>{assert.equal(C.boards.length,11);assert.equal(C.pieces.length,7);assert.deepEqual(C.boards.find(x=>x[0]==='tournament').slice(2),['#eeeed2','#769656']);assert.deepEqual(C.boards.find(x=>x[0]==='walnut').slice(2),['#f0d9b5','#b58863']);for(const row of [...C.boards,...C.pieces])for(const hex of row.slice(2))assert.match(hex,/^#[0-9a-f]{6}$/i);});
+test('every piece palette receives a high-contrast black or white outline',()=>{function lum(hex){const n=parseInt(hex.slice(1),16),v=[n>>16,n>>8&255,n&255].map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});return .2126*v[0]+.7152*v[1]+.0722*v[2];}for(const hex of C.pieces.flatMap(x=>x.slice(2))){const edge=C.ink(hex),a=lum(hex),b=lum(edge);assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5);}});

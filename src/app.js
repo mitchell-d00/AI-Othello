@@ -45,7 +45,7 @@
    cell.addEventListener('click',()=>{focusIndex=m;if(valid)move(m);else if(!busy&&!state.over)tell('Choose an empty square that traps an opposing line.');});
    cell.addEventListener('keydown',event=>{
     const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8};
-    if(event.key in offsets){event.preventDefault();focusIndex=(m+offsets[event.key]+64)%64;const next=$('board').querySelector('[data-index="'+focusIndex+'"]');cell.tabIndex=-1;next.tabIndex=0;next.focus();}
+    if(event.key in offsets){event.preventDefault();focusIndex=(m+offsets[event.key]*(document.documentElement.dataset.flipped==='true'?-1:1)+64)%64;const next=$('board').querySelector('[data-index="'+focusIndex+'"]');cell.tabIndex=-1;next.tabIndex=0;next.focus();}
    });$('board').append(cell);
   }
   changed.clear();
@@ -101,5 +101,5 @@
  $('save').onclick=()=>{const label=$('save-name').value.trim()||'Game '+(library.length+1);if(library.length>=20){tell('Your library has 20 games. Export or delete a copy before adding another.');return;}const item={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),name:label,game:documentGame()};library.push(item);if(!persist()){library.pop();return;}renderLibrary();tell('Saved '+label+' in this browser.');};
  $('export').onclick=()=>{const blob=new Blob([JSON.stringify(documentGame(),null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mitchell-othello.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  $('import').onchange=async event=>{const file=event.target.files[0];event.target.value='';if(!file)return;if(file.size>50000){tell('That game file is too large.');return;}try{const valid=validateGame(JSON.parse(await file.text()));if(line.length&&!confirm('Replace the current game with the imported game?'))return;loadGame(valid);tell('Imported and checked every move.');}catch(error){tell('Import refused: '+error.message);}};
- renderLibrary();draw();queueCpu();
+ renderLibrary();draw();queueCpu();MitchellComfort.attach(KEY+'-colors',true);
 })();
