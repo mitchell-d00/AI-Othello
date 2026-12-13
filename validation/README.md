@@ -56,3 +56,9 @@ The initial Pages deployment timed out and its retry failed; the public site
 still served the earlier HTML at the retained readback. See
 [publication follow-up](publication-20261213/SCOPE.md) for logs and exact hashes.
 This records a hosting failure separately from application qualification.
+
+### Published successor
+
+The direct-static build is now verified live: 50,264 bytes, matching the
+tested source exactly. [Readback and scope](static-publication-20261213/README.md)
+retain the successful successor separately from earlier deployment failures.

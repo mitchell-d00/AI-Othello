@@ -1,0 +1,16 @@
+{
+  "repo": "AI-Othello",
+  "workflow": {
+    "conclusion": "success",
+    "status": "completed"
+  },
+  "bytes": 50264,
+  "sha256": "fa6a49b8b8b0aa4d8ebb15464c1b9b7b816c29afeb875106e0b98467802de4d5",
+  "matches_tested_html": true,
+  "checked_at": "2026-12-13T20:51:20.376415+00:00",
+  "published_main": "59549c249f3375aeb3a9e2ffb661b91d786a47c6",
+  "source": {
+    "branch": "main",
+    "path": "/"
+  }
+}
