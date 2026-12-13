@@ -1,0 +1,56 @@
+{
+  "original_source": "9b93af006c4b57c182a6dc1c7233ca83c302674e",
+  "functions": [
+    {
+      "function": "getFlipsOn",
+      "unchanged": true,
+      "sha256": "4f74c7d75b20613331d13f55a7e03d314c0619aba8e46b34697a2ece283b0b7e"
+    },
+    {
+      "function": "validMovesOn",
+      "unchanged": true,
+      "sha256": "48c091cfe8d994278f80ea5c17c54b0f3cf20492c3a2ff4ffab0028226104611"
+    },
+    {
+      "function": "applyMove",
+      "unchanged": true,
+      "sha256": "9ce41811b530db730d81b0add54cb7ab2848f2123ae5bf51d5229e3adefa0b3b"
+    },
+    {
+      "function": "quickMove",
+      "unchanged": true,
+      "sha256": "13179f5f43bd40e4a86b5604960ea52fd1b0c12506a75c11370b2f8da76c372f"
+    },
+    {
+      "function": "orderMoves",
+      "unchanged": true,
+      "sha256": "53642b342f2b1e93deb7a5cec100a07a36fe29cf04ce4149d41d69edd17c4ab0"
+    },
+    {
+      "function": "empties",
+      "unchanged": true,
+      "sha256": "4bf57e13fa37e211b16220a031fa6c81e9ab5fb9a3f1cf1967b5cd156c219d6e"
+    },
+    {
+      "function": "negamax",
+      "unchanged": true,
+      "sha256": "e0f01275ebae1fbd32e0a006e62e7d59248c569c04dce67ce272c4787128d2d4"
+    },
+    {
+      "function": "terminal",
+      "unchanged": true,
+      "sha256": "716a7786cb5360f4c2e9a0e5ef5bda8e69f0d2f18e61fdc977e9d2e0d26b0d15"
+    },
+    {
+      "function": "evaluate",
+      "unchanged": true,
+      "sha256": "8ae733ad92d89f5caaf9ef9924e09a7bf910def3e0530237f6d65c1e2a4f468c"
+    },
+    {
+      "function": "cornerBonus",
+      "unchanged": true,
+      "sha256": "785ebc0b8b5f5b3664e1eb28170a55f559f087b2fe09a20dd1033d919d2f10fa"
+    }
+  ],
+  "chooseMove_change": "Strength is supplied as an explicit argument; existing evaluator, depths, opening book and move ordering are unchanged."
+}

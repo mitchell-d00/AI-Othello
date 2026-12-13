@@ -1,0 +1,422 @@
+{
+  "kind": "othello",
+  "mode": "local-http-load-offline-gameplay",
+  "viewports": [
+    {
+      "width": 320,
+      "checks": [
+        {
+          "name": "all 64 board squares and balanced starting pieces",
+          "pass": true
+        },
+        {
+          "name": "initial board fits without horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "legal Othello move flips one disc",
+          "pass": true
+        },
+        {
+          "name": "an illegal board click does not change the game",
+          "pass": true
+        },
+        {
+          "name": "hint points at a legal destination",
+          "pass": true
+        },
+        {
+          "name": "undo returns the initial position",
+          "pass": true
+        },
+        {
+          "name": "comfort options apply without resetting the game",
+          "pass": true
+        },
+        {
+          "name": "named library stores text without interpreting HTML",
+          "pass": true
+        },
+        {
+          "name": "downloaded game includes the recorded legal move",
+          "pass": true
+        },
+        {
+          "name": "reload restores game and appearance settings",
+          "pass": true
+        },
+        {
+          "name": "reload retains the named game",
+          "pass": true
+        },
+        {
+          "name": "invalid imported moves are refused without losing current game",
+          "pass": true
+        },
+        {
+          "name": "new game resets only active position",
+          "pass": true
+        },
+        {
+          "name": "exported game imports through legal replay",
+          "pass": true
+        },
+        {
+          "name": "offline computer worker makes a legal reply",
+          "pass": true
+        },
+        {
+          "name": "undo removes the human turn and its computer reply",
+          "pass": true
+        },
+        {
+          "name": "undo cancels a queued computer turn",
+          "pass": true
+        },
+        {
+          "name": "original token choices and plain discs both work",
+          "pass": true
+        },
+        {
+          "name": "Chess Tournament palette applies exact board colours",
+          "pass": true
+        },
+        {
+          "name": "Chess Gold and Silver piece palette applies",
+          "pass": true
+        },
+        {
+          "name": "custom colours and orientation apply independently",
+          "pass": true
+        },
+        {
+          "name": "custom board and piece colours survive a reload",
+          "pass": true
+        },
+        {
+          "name": "populated layout still fits viewport",
+          "pass": true
+        },
+        {
+          "name": "no script errors or external requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpected_network": []
+    },
+    {
+      "width": 390,
+      "checks": [
+        {
+          "name": "all 64 board squares and balanced starting pieces",
+          "pass": true
+        },
+        {
+          "name": "initial board fits without horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "legal Othello move flips one disc",
+          "pass": true
+        },
+        {
+          "name": "an illegal board click does not change the game",
+          "pass": true
+        },
+        {
+          "name": "hint points at a legal destination",
+          "pass": true
+        },
+        {
+          "name": "undo returns the initial position",
+          "pass": true
+        },
+        {
+          "name": "comfort options apply without resetting the game",
+          "pass": true
+        },
+        {
+          "name": "named library stores text without interpreting HTML",
+          "pass": true
+        },
+        {
+          "name": "downloaded game includes the recorded legal move",
+          "pass": true
+        },
+        {
+          "name": "reload restores game and appearance settings",
+          "pass": true
+        },
+        {
+          "name": "reload retains the named game",
+          "pass": true
+        },
+        {
+          "name": "invalid imported moves are refused without losing current game",
+          "pass": true
+        },
+        {
+          "name": "new game resets only active position",
+          "pass": true
+        },
+        {
+          "name": "exported game imports through legal replay",
+          "pass": true
+        },
+        {
+          "name": "offline computer worker makes a legal reply",
+          "pass": true
+        },
+        {
+          "name": "undo removes the human turn and its computer reply",
+          "pass": true
+        },
+        {
+          "name": "undo cancels a queued computer turn",
+          "pass": true
+        },
+        {
+          "name": "original token choices and plain discs both work",
+          "pass": true
+        },
+        {
+          "name": "Chess Tournament palette applies exact board colours",
+          "pass": true
+        },
+        {
+          "name": "Chess Gold and Silver piece palette applies",
+          "pass": true
+        },
+        {
+          "name": "custom colours and orientation apply independently",
+          "pass": true
+        },
+        {
+          "name": "custom board and piece colours survive a reload",
+          "pass": true
+        },
+        {
+          "name": "populated layout still fits viewport",
+          "pass": true
+        },
+        {
+          "name": "no script errors or external requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpected_network": []
+    },
+    {
+      "width": 768,
+      "checks": [
+        {
+          "name": "all 64 board squares and balanced starting pieces",
+          "pass": true
+        },
+        {
+          "name": "initial board fits without horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "legal Othello move flips one disc",
+          "pass": true
+        },
+        {
+          "name": "an illegal board click does not change the game",
+          "pass": true
+        },
+        {
+          "name": "hint points at a legal destination",
+          "pass": true
+        },
+        {
+          "name": "undo returns the initial position",
+          "pass": true
+        },
+        {
+          "name": "comfort options apply without resetting the game",
+          "pass": true
+        },
+        {
+          "name": "named library stores text without interpreting HTML",
+          "pass": true
+        },
+        {
+          "name": "downloaded game includes the recorded legal move",
+          "pass": true
+        },
+        {
+          "name": "reload restores game and appearance settings",
+          "pass": true
+        },
+        {
+          "name": "reload retains the named game",
+          "pass": true
+        },
+        {
+          "name": "invalid imported moves are refused without losing current game",
+          "pass": true
+        },
+        {
+          "name": "new game resets only active position",
+          "pass": true
+        },
+        {
+          "name": "exported game imports through legal replay",
+          "pass": true
+        },
+        {
+          "name": "offline computer worker makes a legal reply",
+          "pass": true
+        },
+        {
+          "name": "undo removes the human turn and its computer reply",
+          "pass": true
+        },
+        {
+          "name": "undo cancels a queued computer turn",
+          "pass": true
+        },
+        {
+          "name": "original token choices and plain discs both work",
+          "pass": true
+        },
+        {
+          "name": "Chess Tournament palette applies exact board colours",
+          "pass": true
+        },
+        {
+          "name": "Chess Gold and Silver piece palette applies",
+          "pass": true
+        },
+        {
+          "name": "custom colours and orientation apply independently",
+          "pass": true
+        },
+        {
+          "name": "custom board and piece colours survive a reload",
+          "pass": true
+        },
+        {
+          "name": "populated layout still fits viewport",
+          "pass": true
+        },
+        {
+          "name": "no script errors or external requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpected_network": []
+    },
+    {
+      "width": 1280,
+      "checks": [
+        {
+          "name": "all 64 board squares and balanced starting pieces",
+          "pass": true
+        },
+        {
+          "name": "initial board fits without horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "legal Othello move flips one disc",
+          "pass": true
+        },
+        {
+          "name": "an illegal board click does not change the game",
+          "pass": true
+        },
+        {
+          "name": "hint points at a legal destination",
+          "pass": true
+        },
+        {
+          "name": "undo returns the initial position",
+          "pass": true
+        },
+        {
+          "name": "comfort options apply without resetting the game",
+          "pass": true
+        },
+        {
+          "name": "named library stores text without interpreting HTML",
+          "pass": true
+        },
+        {
+          "name": "downloaded game includes the recorded legal move",
+          "pass": true
+        },
+        {
+          "name": "reload restores game and appearance settings",
+          "pass": true
+        },
+        {
+          "name": "reload retains the named game",
+          "pass": true
+        },
+        {
+          "name": "invalid imported moves are refused without losing current game",
+          "pass": true
+        },
+        {
+          "name": "new game resets only active position",
+          "pass": true
+        },
+        {
+          "name": "exported game imports through legal replay",
+          "pass": true
+        },
+        {
+          "name": "offline computer worker makes a legal reply",
+          "pass": true
+        },
+        {
+          "name": "undo removes the human turn and its computer reply",
+          "pass": true
+        },
+        {
+          "name": "undo cancels a queued computer turn",
+          "pass": true
+        },
+        {
+          "name": "original token choices and plain discs both work",
+          "pass": true
+        },
+        {
+          "name": "Chess Tournament palette applies exact board colours",
+          "pass": true
+        },
+        {
+          "name": "Chess Gold and Silver piece palette applies",
+          "pass": true
+        },
+        {
+          "name": "custom colours and orientation apply independently",
+          "pass": true
+        },
+        {
+          "name": "custom board and piece colours survive a reload",
+          "pass": true
+        },
+        {
+          "name": "populated layout still fits viewport",
+          "pass": true
+        },
+        {
+          "name": "no script errors or external requests",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpected_network": []
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "passed": 96,
+  "executed": 96,
+  "complete": true
+}

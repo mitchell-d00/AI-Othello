@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: Chess palettes include its ten exact board pairs and seven piece sets
+ok 1 - Chess palettes include its ten exact board pairs and seven piece sets
+  ---
+  duration_ms: 2.276444
+  type: 'test'
+  ...
+# Subtest: every piece palette receives a high-contrast black or white outline
+ok 2 - every piece palette receives a high-contrast black or white outline
+  ---
+  duration_ms: 0.83608
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15.80427
