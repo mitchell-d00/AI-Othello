@@ -4,51 +4,77 @@
 
 **[Play in your browser](https://mitchell-d00.github.io/AI-Othello/)**
 
-An Othello (Reversi) game in a single HTML file. Each side picks an AI as its
-token — OpenAI, Grok, Copilot, Meta, Gemini or Claude — and the discs carry
-that token. Play against the computer, or with two people on one screen.
+A complete Othello table in one small, offline-capable HTML file. Play a friend
+or the local computer, choose your own tokens and colours, and keep a game library.
+No account, purchase, API key or model server.
 
-## Play
+## At your table
 
-Open `index.html` in any browser. There is nothing to install or build.
+- Sculpted discs, a framed board, clear scores and a last-move ring.
+- **Quick, Solid and Sharp:** the original evaluator, opening book, four-/six-ply
+  search and endgame policy, now in a background worker when supported.
+- Pass and play, or either seat against the computer. Black starts.
+- Undo a whole human/computer turn, including cancellation during thinking.
+- Legal-move dots, a quick explained hint, coordinates and board flip.
+- All **ten Chess board palettes**, plus Club green and custom square colours.
+- All **seven Chess piece palettes**, custom disc colours and contrasting outlines.
+- Light/dark/device appearance, reduced-motion support and optional sound.
+- OpenAI, Grok, Copilot, Meta, Gemini and Claude tokens, plain discs, or your own
+  images. These are decorations, not connections to AI services.
+- Autosave/resume, twenty named local games, move history, JSON export and import.
+  Imports replay every move before changing the active position.
+- Keyboard arrows explore the board; Enter/Space plays a legal square.
 
-## How it works
+Palette values and outline contrast follow
+[Mitchell D Chess](https://github.com/mitchell-d00/Mitchell-D-Chess-/blob/facbdb1ab17ef9751fc2abbffc645955db6ddade/src/app/settings.js)
+under MIT. Other rooms in the library:
+[Chess](https://mitchell-d00.github.io/Mitchell-D-Chess-/),
+[Vegas Baby](https://mitchell-d00.github.io/Vegas-Baby/),
+[Puzzle Parlour](https://mitchell-d00.github.io/Puzzle-Parlour/),
+and [Mitchell D Checkers](https://github.com/mitchell-d00/Mitchell-D-Checkers).
 
-- Yellow dots mark the squares where the current player can move.
-- A move must trap at least one of the other side's discs in a straight line;
-  trapped discs flip to your side.
-- If a player has no move, the turn passes back. The game ends when neither
-  player can move, and the side with more discs wins.
+## Play and keep a copy
 
-## Modes
+Open the browser link or save `index.html` and open it in a browser. Styles,
+game code and worker source are embedded; `logo.svg` is only the page icon.
+A hosted first load needs internet. Gameplay after loading needs no network.
+A browser that forbids workers uses Quick for that turn and says so. Some
+managed browsers block local files altogether.
 
-- **Pass and play** — two people share one screen and take turns.
-- **You vs computer** — choose which seat the computer takes and how strong it
-  plays:
-  - **Quick** picks the move that scores best right now, favouring corners and
-    good squares.
-  - **Solid** looks about four moves ahead, and plays the last few moves of
-    the game out to the end.
-  - **Sharp** looks about six moves ahead and knows a few opening moves. It
-    can take a few seconds on a move, and the page pauses while it thinks.
+Mode and seat changes apply when **New game** is pressed. Other comfort options
+apply immediately. Use **Game library & move record** to save or export before
+replacing a game. Browser storage is local to this device/origin and can be
+cleared by the browser; export keeps a portable copy.
 
-Changing the mode or the computer's seat starts a new game.
+Custom PNG/JPEG/WebP/GIF images under 5 MB stay in the current tab. They are
+neither uploaded nor included in saved/exported games.
 
-## Tokens and logos
+## Rules and limits
 
-The built-in tokens are plain symbols, not the companies' logos. To play with a
-real logo, choose "Use my own image" under either player and pick an image file
-from your device. The image stays in your browser and is not saved or uploaded.
+Trap an unbroken opposing line against your own disc. All trapped lines flip.
+A player without a move passes automatically; the game ends when neither side
+can move. Most discs wins. Token names and colours are cosmetic: the first
+seat is always logical Black, even with custom colours.
 
-All product and company names are trademarks of their respective owners. This
-project is not affiliated with or endorsed by any of them.
+Levels remain unrated. The hint is a quick heuristic, not a proof of the best
+move. This upgrade does not claim the chess engine's strength or every chess
+analysis feature. Product/company names remain their owners' trademarks; no
+endorsement or affiliation is implied.
 
-## Files
+## Rebuild and check
 
-- `index.html` — the whole game: markup, styles, script and computer player
-- `logo.svg` — repository logo and page icon
-- `LICENSE` — MIT licence
+Node.js 20+; no npm dependencies:
+
+```sh
+node tools/build.mjs
+node tools/build.mjs --check
+node --test tests/*.cjs
+```
+
+`src/` contains editable rules, UI, palette settings and markup. `index.html` is
+the generated single-file release. [Validation](validation/README.md) retains
+first outputs, actual scope and browser replay commands.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

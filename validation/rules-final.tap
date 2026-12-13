@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: opening, flips and occupied/illegal squares
+ok 1 - opening, flips and occupied/illegal squares
+  ---
+  duration_ms: 6.917513
+  type: 'test'
+  ...
+# Subtest: one placement flips all eight bounded rays
+ok 2 - one placement flips all eight bounded rays
+  ---
+  duration_ms: 0.449142
+  type: 'test'
+  ...
+# Subtest: saved games reject nonmoves, illegal moves and excess length
+ok 3 - saved games reject nonmoves, illegal moves and excess length
+  ---
+  duration_ms: 0.813306
+  type: 'test'
+  ...
+# Subtest: 64 seeded full playouts conserve discs, pass legally and finish honestly
+ok 4 - 64 seeded full playouts conserve discs, pass legally and finish honestly
+  ---
+  duration_ms: 876.848666
+  type: 'test'
+  ...
+# Subtest: all three original levels return legal opening and early-game moves
+ok 5 - all three original levels return legal opening and early-game moves
+  ---
+  duration_ms: 44.028303
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 943.840179

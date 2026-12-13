@@ -1,0 +1,38 @@
+{
+  "kind": "othello",
+  "mode": "local-file-offline",
+  "viewports": [
+    {
+      "width": 320,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/othello-modernization-20261213/index.html\nCall log:\n  - navigating to \"file:///workspace/othello-modernization-20261213/index.html\", waiting until \"load\"\n"
+    },
+    {
+      "width": 390,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/othello-modernization-20261213/index.html\nCall log:\n  - navigating to \"file:///workspace/othello-modernization-20261213/index.html\", waiting until \"load\"\n"
+    },
+    {
+      "width": 768,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/othello-modernization-20261213/index.html\nCall log:\n  - navigating to \"file:///workspace/othello-modernization-20261213/index.html\", waiting until \"load\"\n"
+    },
+    {
+      "width": 1280,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/othello-modernization-20261213/index.html\nCall log:\n  - navigating to \"file:///workspace/othello-modernization-20261213/index.html\", waiting until \"load\"\n"
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "passed": 0,
+  "executed": 0,
+  "complete": false
+}

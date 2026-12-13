@@ -1,0 +1,8 @@
+{
+  "format": "mitchell-othello-v1",
+  "moves": [
+    19
+  ],
+  "mode": "hot",
+  "cpuSeat": "2"
+}
