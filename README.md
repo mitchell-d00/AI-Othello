@@ -43,6 +43,7 @@ and [Checkers, Tic-tac-toe and Chinese checkers](https://mitchell-d00.github.io/
 
 Open the browser link or save `index.html` and open it in a browser. Styles,
 game code and worker source are embedded; `logo.svg` is only the page icon.
+The `.nojekyll` marker requests direct static publication from `main` at `/`.
 A hosted first load needs internet. Gameplay after loading needs no network.
 A browser that forbids workers uses Quick for that turn and says so. Some
 managed browsers block local files altogether.

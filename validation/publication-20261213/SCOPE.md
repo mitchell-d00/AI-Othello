@@ -22,3 +22,12 @@ a pinned HTML download. Checkers' separate new site is verified live.
 Reproduce the rule/build and browser checks with validation/README.md and
 tools/browser_check.py, then tools/touch_check.py. Live byte readback and
 local execution are distinct observations.
+
+## Direct-static publication candidate
+
+Both Pages sources were rechecked as main at / (root). A `.nojekyll` marker
+requests serving the generated static HTML without Jekyll processing. This
+is a bounded publication change, not proof of the previous failure's cause.
+Hosted artifact download was unavailable (storage returned Forbidden), so
+its contents could not be inspected. Public byte comparison must establish
+whether the new deployment serves the merged application.
