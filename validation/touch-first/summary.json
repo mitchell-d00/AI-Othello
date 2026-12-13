@@ -1,0 +1,26 @@
+{
+  "kind": "othello",
+  "input": "Chromium touch emulation, not physical hardware",
+  "checks": [
+    {
+      "name": "touch tap plays a legal Othello move",
+      "pass": true
+    },
+    {
+      "name": "touch undo restores the opening",
+      "pass": true
+    },
+    {
+      "name": "touch hint marks a destination",
+      "pass": true
+    },
+    {
+      "name": "touch input produced no application errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "passed": 4,
+  "total": 4,
+  "complete": true
+}

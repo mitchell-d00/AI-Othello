@@ -27,8 +27,12 @@ jobs:
         run: |
           python -m http.server 3000 --bind 127.0.0.1 > /tmp/board-game-http.log 2>&1 &
           python tools/browser_check.py --kind othello --source . --output validation/ci-browser --chromium /usr/bin/google-chrome --url http://127.0.0.1:3000/index.html
+      - name: Actual touch input
+        run: python tools/touch_check.py --kind othello --output validation/ci-touch --chromium /usr/bin/google-chrome --url http://127.0.0.1:3000/index.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: othello-browser-journeys
-          path: validation/ci-browser/
+          path: |
+            validation/ci-browser/
+            validation/ci-touch/

@@ -44,3 +44,7 @@ unedited screenshots. No application source globals are changed to make a move.
 Source and UI checks are distinct from deployment/readback and CI records.
 
 Final source qualification repeated the expanded suite with the same 96/96 assertions. Exact source hashes and full commit are in `source-freeze.json`.
+
+Actual Chromium touch emulation passed 4/4 checks for a legal tap, undo, a hint
+and no script errors at 390 CSS pixels. Raw output and screenshot are in
+`touch-first/`. This is distinct from physical iPad hardware testing.
