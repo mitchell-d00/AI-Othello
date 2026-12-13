@@ -1,285 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Othello</title>
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --page:#e7eee4;
-  --ink:#15251c;
-  --muted:#557062;
-  --panel:#f6f9f3;
-  --line:#c3d2c4;
-  --frame:#0e3b26;
-  --felt:#1f7a4d;
-  --felt-hi:#278c5a;
-  --hint:#f0bf45;
-  --light-disc:#f5f2e9;
-  --dark-disc:#1a1b1f;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --page:#0f1f18;
-    --ink:#e6efe8;
-    --muted:#8fab9b;
-    --panel:#162b21;
-    --line:#2a4637;
-    --frame:#06170f;
-    --felt:#1c7046;
-    --felt-hi:#238053;
-  }
-}
-:root[data-theme="dark"]{
-  --page:#0f1f18;
-  --ink:#e6efe8;
-  --muted:#8fab9b;
-  --panel:#162b21;
-  --line:#2a4637;
-  --frame:#06170f;
-  --felt:#1c7046;
-  --felt-hi:#238053;
-}
-*,*::before,*::after{box-sizing:inherit;}
-html{scroll-padding-top:env(safe-area-inset-top,0px);}
-body{
-  margin:0;
-  background:var(--page);
-  color:var(--ink);
-  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
-  line-height:1.4;
-}
-main{
-  max-width:560px;
-  margin:0 auto;
-  padding:20px 16px 32px;
-}
-h1{
-  font-size:clamp(2rem,9vw,3rem);
-  font-weight:800;
-  letter-spacing:-0.03em;
-  line-height:1;
-  margin:0 0 4px;
-}
-.sub{margin:0 0 14px;color:var(--muted);}
-.modes{
-  display:grid;
-  grid-template-columns:1.2fr .9fr .9fr;
-  gap:8px;
-  margin-bottom:12px;
-}
-.modes label{
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  font-size:.75rem;
-  color:var(--muted);
-}
-.players{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:12px;
-}
-.player{
-  background:var(--panel);
-  border:2px solid var(--line);
-  border-radius:12px;
-  padding:10px;
-  min-width:0;
-}
-.player.active{border-color:var(--hint);}
-.player.cpu{box-shadow:inset 0 0 0 1px var(--hint);}
-.player-top{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.player-top .disc{width:36px;height:36px;flex:none;font-size:18px;}
-.score{
-  margin-left:auto;
-  font-size:1.6rem;
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
-}
-.who{font-size:.8rem;color:var(--muted);}
-select{
-  width:100%;
-  margin-top:8px;
-  padding:8px;
-  font:inherit;
-  color:var(--ink);
-  background:var(--page);
-  border:1px solid var(--line);
-  border-radius:8px;
-}
-.modes select{margin-top:0;}
-.img-row{
-  display:flex;
-  gap:10px;
-  margin-top:6px;
-  font-size:.8rem;
-}
-.img-row label,.img-row button{
-  color:var(--muted);
-  text-decoration:underline;
-  cursor:pointer;
-  background:none;
-  border:0;
-  padding:0;
-  font:inherit;
-}
-.img-row input{position:absolute;width:1px;height:1px;opacity:0;}
-.img-row label:focus-within{outline:2px solid var(--hint);outline-offset:2px;}
-#board{
-  display:grid;
-  grid-template-columns:repeat(8,1fr);
-  gap:2px;
-  width:100%;
-  aspect-ratio:1;
-  padding:6px;
-  background:var(--frame);
-  border-radius:12px;
-}
-.cell{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--felt);
-  border:0;
-  border-radius:3px;
-  padding:0;
-  cursor:default;
-  min-width:0;
-}
-.cell.valid{cursor:pointer;}
-.cell.valid::after{
-  content:"";
-  width:24%;
-  height:24%;
-  border-radius:50%;
-  background:var(--hint);
-  opacity:.85;
-}
-.cell.valid:hover{background:var(--felt-hi);}
-.cell:focus-visible,select:focus-visible,button:focus-visible{
-  outline:3px solid var(--hint);
-  outline-offset:-3px;
-}
-.disc{
-  width:84%;
-  height:84%;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:clamp(14px,5.2vw,28px);
-  line-height:1;
-  background-size:cover;
-  background-position:center;
-  box-shadow:0 2px 4px rgba(0,0,0,.4);
-  user-select:none;
-}
-.disc.p1{background-color:var(--light-disc);color:#15251c;border:2px solid #fff;}
-.disc.p2{background-color:var(--dark-disc);color:#f5f2e9;border:2px solid #55585f;}
-.disc.changed{animation:flip .32s ease-out;}
-@keyframes flip{
-  0%{transform:rotateY(90deg) scale(.9);}
-  100%{transform:none;}
-}
-@media (prefers-reduced-motion:reduce){
-  .disc.changed{animation:none;}
-}
-#status{
-  min-height:2.8em;
-  margin:14px 0;
-  font-size:1.05rem;
-  font-weight:600;
-}
-#status small{display:block;font-weight:400;color:var(--muted);}
-#new{
-  font:inherit;
-  font-weight:600;
-  padding:11px 18px;
-  color:var(--page);
-  background:var(--ink);
-  border:0;
-  border-radius:10px;
-  cursor:pointer;
-}
-#new:focus-visible{outline-offset:3px;}
-@media (max-width:520px){
-  .modes{grid-template-columns:1fr;}
-}
-</style>
-</head>
-<body>
-<main>
-  <h1>AI Othello</h1>
-  <p class="sub">Pick an AI each. Trap a line of the other side's discs to flip them.</p>
-
-  <div class="modes">
-    <label>Mode
-      <select id="mode" aria-label="Play mode">
-        <option value="hot">Pass and play</option>
-        <option value="cpu" selected>You vs computer</option>
-      </select>
-    </label>
-    <label>Computer sits
-      <select id="cpuSeat" aria-label="Computer seat">
-        <option value="2" selected>Player 2</option>
-        <option value="1">Player 1</option>
-      </select>
-    </label>
-    <label>Strength
-      <select id="strength" aria-label="Computer strength">
-        <option value="quick">Quick</option>
-        <option value="solid" selected>Solid</option>
-        <option value="sharp">Sharp</option>
-      </select>
-    </label>
-  </div>
-
-  <div class="players">
-    <section class="player" id="panel0">
-      <div class="player-top">
-        <div class="disc p1" id="mini0"></div>
-        <span class="who" id="who0">Player 1</span>
-        <span class="score" id="score0">2</span>
-      </div>
-      <select id="sel0" aria-label="Player 1 AI"></select>
-      <div class="img-row">
-        <label>Use my own image<input type="file" accept="image/*" id="file0"></label>
-        <button type="button" id="clear0" hidden>Remove image</button>
-      </div>
-    </section>
-    <section class="player" id="panel1">
-      <div class="player-top">
-        <div class="disc p2" id="mini1"></div>
-        <span class="who" id="who1">Player 2</span>
-        <span class="score" id="score1">2</span>
-      </div>
-      <select id="sel1" aria-label="Player 2 AI"></select>
-      <div class="img-row">
-        <label>Use my own image<input type="file" accept="image/*" id="file1"></label>
-        <button type="button" id="clear1" hidden>Remove image</button>
-      </div>
-    </section>
-  </div>
-
-  <div id="board" role="grid" aria-label="Othello board"></div>
-  <div id="status" aria-live="polite"></div>
-  <button id="new" type="button">Start a new game</button>
-</main>
-
-<script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="AI Othello: an offline board-game lounge with three computer levels, local two-player play, custom tokens and saved games."><meta name="theme-color" content="#22664b"><title>AI Othello · Mitchell’s Game Library</title><link rel="icon" href="logo.svg" type="image/svg+xml"><style>:root{color-scheme:light;--bg:#eeeae2;--paper:#fffdf8;--ink:#242a26;--muted:#657068;--line:#d5d8ce;--accent:#22664b;--soft:#e2eee4;--gold:#b58238;--felt:#21694f;--felt2:#1d6048;--rail:#513929;--shadow:0 14px 38px #23332619;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#ffffff77,transparent 65%),var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}button,input,select{font:inherit}button,select,input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:.6rem .8rem}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}button:disabled{opacity:.48;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover:not(:disabled){filter:brightness(1.12);background:var(--accent)}a{color:var(--accent);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}select{width:100%}label{font-size:.9rem;color:var(--muted);display:grid;gap:.35rem}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.check{display:flex;align-items:center;gap:.7rem;min-height:44px}.skip{position:absolute;top:-100px}.skip:focus{top:0;z-index:20;background:var(--paper);padding:1rem}.topbar{border-bottom:1px solid var(--line);background:var(--paper)}.topbar-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 24px}.brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:bold;letter-spacing:-.04em;display:flex;gap:.65rem;align-items:center}.brand-mark{display:inline-grid;place-items:center;width:36px;height:36px;background:var(--accent);color:white;border-radius:50%;font:1.3rem Georgia}.top-links{display:flex;gap:1rem;font-size:.85rem;flex-wrap:wrap}main{max-width:1180px;margin:auto;padding:32px 24px 40px}.intro{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:24px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;font-weight:750;color:var(--accent);margin:0 0 .45rem}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;margin:0}h1{font-size:clamp(2.5rem,6vw,4.2rem);letter-spacing:-.055em}h2{font-size:1.65rem}h3{font-size:1.2rem}.intro p:last-child{margin:.65rem 0 0;color:var(--muted);max-width:58ch}.pill{white-space:nowrap;font-size:.8rem;border:1px solid var(--line);border-radius:100px;padding:.4rem .8rem;background:var(--paper);color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:24px;align-items:start}.table{min-width:0}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.player{display:flex;align-items:center;gap:.65rem;border:1px solid var(--line);border-radius:12px;padding:12px 15px;background:var(--paper);min-width:0;box-shadow:var(--shadow)}.player.active{border-color:var(--accent);box-shadow:inset 0 -3px var(--accent),var(--shadow)}.player .disc{width:32px;height:32px;flex:none;font-size:17px}.player strong{font-size:.95rem;display:block;overflow-wrap:anywhere}.who{font-size:.78rem;color:var(--muted)}.score{font:2rem Georgia;font-variant-numeric:tabular-nums;margin-left:auto}.board-wrap{border-radius:18px;padding:15px;background:linear-gradient(130deg,#ffffff24,transparent),repeating-linear-gradient(6deg,transparent 0 4px,#00000009 5px 6px),var(--rail);box-shadow:0 12px 26px #182c2640,inset 0 0 0 1px #ffffff4a,inset 0 -5px 0 #0000003b}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;aspect-ratio:1;background:#072c22;border:2px solid #0b3024;border-radius:6px;overflow:hidden}.cell{position:relative;min-height:0;border:0;border-radius:0;background:radial-gradient(ellipse at top,#ffffff07,transparent),var(--felt);padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;touch-action:manipulation}.cell:nth-child(16n+2),.cell:nth-child(16n+4),.cell:nth-child(16n+6),.cell:nth-child(16n+8),.cell:nth-child(16n+9),.cell:nth-child(16n+11),.cell:nth-child(16n+13),.cell:nth-child(16n+15){background-color:var(--felt2)}.cell:hover:not(:disabled){background:var(--felt2);box-shadow:inset 0 0 0 2px #e9d19488}.cell:focus-visible{outline-offset:-4px;z-index:2}.disc{display:grid;place-items:center;width:79%;height:79%;border-radius:50%;font-size:clamp(16px,3.6vw,30px);font-weight:600;background-size:cover;background-position:center;box-shadow:0 4px 3px #0007,inset 0 1px 2px #fff8,inset 0 -4px 4px #0003;user-select:none}.disc.p1{background-color:#222b2a;color:#f8fbf3;border:1px solid #81908c;background-image:radial-gradient(ellipse at 35% 20%,#52605c,transparent 60%)}.disc.p2{background-color:#f1f0df;color:#25372d;border:1px solid #fff;background-image:radial-gradient(ellipse at 35% 20%,#fff,transparent 60%)}.disc.changed{animation:arrive .28s ease-out}.cell.last::before{content:"";position:absolute;inset:4px;border:2px solid #eed398;border-radius:50%;pointer-events:none}.cell.valid::after{content:"";position:absolute;width:17%;height:17%;border:1px solid #fff8;border-radius:50%;background:#f0d18e9c;pointer-events:none}.cell.valid.hinted::after{width:30%;height:30%;background:#ffe5a2;box-shadow:0 0 0 5px #edcf6d44}.coordinate{position:absolute;bottom:2px;left:4px;color:#ffffffe0;font-size:clamp(8px,1.3vw,12px);pointer-events:none}.status-bar{display:flex;align-items:center;gap:12px;padding:18px 2px 12px;min-height:80px}.turn-mark{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}.status-copy strong{display:block;font-size:1rem}.status-copy small{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar button{flex:1;white-space:nowrap}.rail{display:grid;gap:14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-body{padding:18px 20px;display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted,.fine{color:var(--muted);font-size:.85rem}.fine{margin:0}.panel summary{cursor:pointer;padding:18px 20px;font-weight:650;min-height:55px}.panel details .panel-body{padding-top:0}.panel summary+div{border-top:1px solid var(--line)}.history{font-family:ui-monospace,monospace;font-size:.85rem;max-height:160px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px}.move{padding:5px 8px;background:var(--soft);border-radius:5px}.library-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.library-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}.library-item button{min-height:38px;padding:.3rem .6rem}.image-input{max-width:100%;font-size:.78rem}.token-fields{display:grid;gap:10px}.rules{padding:0 0 0 20px;margin:0;color:var(--muted);font-size:.9rem}.rules li{margin:.45rem 0}.footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.toast{font-size:.85rem;min-height:1.5rem;color:var(--accent)}[hidden]{display:none!important}.segmented{display:flex;gap:6px;flex-wrap:wrap}.segmented button[aria-pressed=true]{background:var(--accent);color:white}.board.checkers .cell.light{background:#e4d6b8;cursor:default}.board.checkers .cell.dark{background:var(--felt)}.cell.selected{box-shadow:inset 0 0 0 3px #ffe9a6}.disc.red{background:radial-gradient(ellipse at 35% 20%,#ef9473,#ad3d2c 70%);color:#fff2cf;border:2px solid #ec9776}.disc.black{background:radial-gradient(ellipse at 35% 20%,#66665e,#252b2a 70%);color:#f5dfa8;border:2px solid #8f9589}.disc.king::after{content:"♛";font-size:1.7em;line-height:1}.board.ttt{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent;border:0}.board.ttt .cell{background:var(--paper);border-radius:10px;font:clamp(2rem,12vw,5rem) Georgia;color:var(--accent)}.board.ttt .cell.winning{background:var(--soft);box-shadow:inset 0 0 0 3px var(--gold)}.progress{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.progress>span{display:block;height:100%;background:var(--accent);transition:width .2s}
+:root[data-board=walnut]{--felt:#826750;--felt2:#755a45;--rail:#3e2d24}:root[data-board=midnight]{--felt:#274a62;--felt2:#244357;--rail:#1d2c3b}:root[data-board=slate]{--felt:#566965;--felt2:#4d605c;--rail:#303b39}
+@media(prefers-color-scheme:dark){:root:not([data-ui=light]){color-scheme:dark;--bg:#141d19;--paper:#1d2822;--ink:#edf1e7;--muted:#a0b1a5;--line:#36483c;--accent:#8ac8a1;--soft:#2b4133;--shadow:0 14px 38px #0003} :root:not([data-ui=light]) button.primary{color:#14261b}}
+:root[data-ui=dark]{color-scheme:dark;--bg:#141d19;--paper:#1d2822;--ink:#edf1e7;--muted:#a0b1a5;--line:#36483c;--accent:#8ac8a1;--soft:#2b4133;--shadow:0 14px 38px #0003}:root[data-ui=dark] button.primary{color:#14261b}
+@keyframes arrive{from{transform:rotateY(80deg) scale(.85)}to{transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}:root[data-motion=off] *{animation:none!important;transition:none!important}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.intro .pill{display:none}.rail{grid-template-columns:1fr 1fr}.rail>.panel:first-child{grid-column:1/-1}main{max-width:720px}.board-wrap{padding:12px}}@media(max-width:520px){main{padding:24px 12px}.topbar-inner{padding:12px}.top-links{gap:.7rem;font-size:.75rem}.intro{margin-bottom:20px}.rail{grid-template-columns:1fr}.player{padding:10px;gap:8px}.player .disc{width:28px;height:28px}.player strong{font-size:.85rem}.score{font-size:1.7rem}.panel-body{padding:16px}.panel-head{padding:16px}.board-wrap{padding:9px;border-radius:12px}.toolbar button{padding:.6rem .5rem;font-size:.85rem}.footer{font-size:.75rem}.brand{font-size:1.12rem}.coordinate{font-size:8px}.board{gap:1px}}
+</style></head>
+<body><a class="skip" href="#game">Skip to game</a>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">◐</span> Mitchell’s Game Library</div><nav class="top-links" aria-label="More games"><a href="https://mitchell-d00.github.io/Mitchell-D-Chess-/">Chess</a><a href="https://mitchell-d00.github.io/Vegas-Baby/">Vegas Baby</a><a href="https://mitchell-d00.github.io/Puzzle-Parlour/">Puzzle Parlour</a></nav></div></header>
+<main id="game"><div class="intro"><div><p class="eyebrow">The board-game room</p><h1>AI Othello</h1><p>A quiet table. A clever opponent. Turn the board in your favour.</p></div><span class="pill">Offline · No account · Yours to play</span></div>
+<div class="workspace"><section class="table" aria-label="Game table">
+<div class="players"><div class="player active" id="panel0"><span class="disc p1" id="mini0" aria-hidden="true"></span><div><strong id="name0">Black</strong><span class="who" id="who0">You</span></div><span class="score" id="score0">2</span></div><div class="player" id="panel1"><span class="disc p2" id="mini1" aria-hidden="true"></span><div><strong id="name1">White</strong><span class="who" id="who1">Computer</span></div><span class="score" id="score1">2</span></div></div>
+<div class="board-wrap"><div class="board" id="board" role="group" aria-label="Othello board. Arrow keys move focus; Enter plays a legal move."></div></div>
+<div class="status-bar"><span class="turn-mark" aria-hidden="true"></span><div class="status-copy" role="status" aria-live="polite"><strong id="status">Black to move</strong><small id="detail">Black plays first. Trap a line to flip it.</small></div></div>
+<div class="toolbar"><button id="undo" type="button">Undo turn</button><button id="hint" type="button">Show a hint</button><button id="new" class="primary" type="button">New game</button></div><p id="feedback" class="toast" role="status"></p>
+</section><aside class="rail" aria-label="Game options and library">
+<section class="panel"><header class="panel-head"><h2>Your table</h2><span class="pill" id="move-count">Move 1</span></header><div class="panel-body"><label>Play mode<select id="mode"><option value="cpu">You vs computer</option><option value="hot">Pass and play</option></select></label><div class="two"><label>Your colour<select id="cpuSeat"><option value="2">Black · first</option><option value="1">White · second</option></select></label><label>Computer level<select id="strength"><option value="quick">Quick</option><option value="solid" selected>Solid</option><option value="sharp">Sharp</option></select></label></div><p class="fine" id="level-note">Solid looks four plies ahead. All levels run locally.</p><p class="fine">Mode and colour apply when you start a new game. Level can change between turns.</p></div></section>
+<section class="panel"><details><summary>Board &amp; comfort</summary><div class="panel-body"><div class="two"><label>Table finish<select id="boardTheme"><option value="forest">Club green</option><option value="walnut">Walnut</option><option value="midnight">Midnight blue</option><option value="slate">Slate</option></select></label><label>Appearance<select id="theme"><option value="auto">Follow device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><label class="check"><input type="checkbox" id="hints" checked>Show legal moves</label><label class="check"><input type="checkbox" id="coords">Board coordinates</label><label class="check"><input type="checkbox" id="sound">Move sounds</label><label class="check"><input type="checkbox" id="motion" checked>Disc animations</label><label class="check"><input type="checkbox" id="plain">Plain discs, without symbols</label></div></details></section>
+<section class="panel"><details><summary>Choose your player tokens</summary><div class="panel-body"><p class="fine">Names and symbols are player decorations, not connections to an AI service. Your images stay in this tab.</p><label>Black token<select id="sel0"></select></label><input class="image-input" type="file" id="file0" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Black custom token image"><button id="clear0" hidden>Remove black image</button><label>White token<select id="sel1"></select></label><input class="image-input" type="file" id="file1" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="White custom token image"><button id="clear1" hidden>Remove white image</button></div></details></section>
+<section class="panel"><details><summary>Game library &amp; move record</summary><div class="panel-body"><p class="fine">The current game resumes on this browser. Save a named copy to keep it after starting another.</p><label>Game name<input id="save-name" type="text" maxlength="50" placeholder="Sunday at the club"></label><button id="save">Save this game</button><ul id="library" class="library-list"></ul><div class="two"><button id="export">Export game</button><label>Import game<input type="file" id="import" accept="application/json,.json" class="image-input"></label></div><div id="history" class="history" aria-label="Move history"></div></div></details></section>
+<section class="panel"><details><summary>How to play &amp; strategy</summary><div class="panel-body"><ol class="rules"><li>Black goes first. Place a disc so it traps an unbroken line of white discs against another black disc.</li><li>Every trapped line flips, in all eight directions.</li><li>If you cannot move, your turn passes automatically. When neither side can move, the most discs wins.</li><li>Corners cannot be flipped. Keep your options open; taking the most discs early can help your opponent.</li></ol><p class="fine">Quick favours good squares and immediate flips. Solid searches four plies; Sharp searches six with an opening book. Computer search runs in a worker when supported. These are skill settings, not measured ratings.</p></div></details></section>
+</aside></div><footer class="footer"><span>Made by Mitchell D. McPhetridge · MIT</span><span><a href="https://github.com/mitchell-d00/AI-Othello">Source &amp; offline copy</a> · <a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/">Explore Nabu</a></span></footer></main>
+<script>const OthelloEngine = (() => {
 const SIZE = 8, EMPTY = 0, P1 = 1, P2 = 2;
 const AIS = {
   OpenAI:  "◎",
@@ -309,27 +52,9 @@ const BOOK = {
   "19,29": 26
 };
 
-const players = [
-  { name: "OpenAI", img: null },
-  { name: "Grok", img: null }
-];
-let board = [];
-let current = P1;
-let over = false;
-let notice = "";
-let changed = new Set();
-let thinking = false;
-let thinkTimer = 0;
-let line = [];
 
-const $ = id => document.getElementById(id);
-const idx = p => p - 1;
-const opponent = p => (p === P1 ? P2 : P1);
-const inside = (r, c) => r >= 0 && r < SIZE && c >= 0 && c < SIZE;
-const mode = () => $("mode").value;
-const cpuPlayer = () => mode() === "cpu" ? +$("cpuSeat").value : 0;
-const isCpuTurn = () => !over && current === cpuPlayer();
-
+const opponent = p => p === P1 ? P2 : P1;
+const inside = (r,c) => r>=0 && r<SIZE && c>=0 && c<SIZE;
 function getFlipsOn(grid, row, col, player) {
   if (grid[row][col] !== EMPTY) return [];
   const flips = [];
@@ -345,8 +70,6 @@ function getFlipsOn(grid, row, col, player) {
   }
   return flips;
 }
-function getFlips(row, col, player) { return getFlipsOn(board, row, col, player); }
-
 function validMovesOn(grid, player) {
   const moves = [];
   for (let r = 0; r < SIZE; r++)
@@ -354,7 +77,6 @@ function validMovesOn(grid, player) {
       if (getFlipsOn(grid, r, c, player).length) moves.push(r * SIZE + c);
   return moves;
 }
-function validMoves(player) { return validMovesOn(board, player); }
 
 function applyMove(grid, row, col, player) {
   const flips = getFlipsOn(grid, row, col, player);
@@ -365,91 +87,13 @@ function applyMove(grid, row, col, player) {
   return next;
 }
 
-function startGame() {
-  clearTimeout(thinkTimer);
-  thinking = false;
-  board = Array.from({ length: SIZE }, () => Array(SIZE).fill(EMPTY));
-  board[3][3] = P2; board[3][4] = P1;
-  board[4][3] = P1; board[4][4] = P2;
-  current = P1;
-  over = false;
-  notice = "";
-  changed = new Set();
-  line = [];
-  draw();
-  queueCpu();
-}
-
-function finishTurn(mover) {
-  current = opponent(current);
-  if (!validMoves(current).length) {
-    if (validMoves(mover).length) {
-      notice = players[idx(current)].name + " has no move, so the turn passes back.";
-      current = mover;
-    } else {
-      over = true;
-    }
-  }
-}
-
-function makeMove(row, col) {
-  if (over || thinking) return;
-  if (isCpuTurn()) return;
-  const flips = getFlips(row, col, current);
-  if (!flips.length) return;
-  board[row][col] = current;
-  changed = new Set([row * SIZE + col]);
-  for (const [r, c] of flips) {
-    board[r][c] = current;
-    changed.add(r * SIZE + c);
-  }
-  line.push(row * SIZE + col);
-  notice = "";
-  const mover = current;
-  finishTurn(mover);
-  draw();
-  queueCpu();
-}
-
-function queueCpu() {
-  if (!isCpuTurn()) return;
-  thinking = true;
-  draw();
-  thinkTimer = setTimeout(cpuPlay, 280);
-}
-
-function cpuPlay() {
-  if (!isCpuTurn()) { thinking = false; return; }
-  const move = chooseMove(board, current, line.slice());
-  if (move == null) {
-    thinking = false;
-    draw();
-    return;
-  }
-  const row = (move / SIZE) | 0, col = move % SIZE;
-  const flips = getFlips(row, col, current);
-  board[row][col] = current;
-  changed = new Set([row * SIZE + col]);
-  for (const [r, c] of flips) {
-    board[r][c] = current;
-    changed.add(r * SIZE + c);
-  }
-  line.push(move);
-  notice = "";
-  const mover = current;
-  finishTurn(mover);
-  thinking = false;
-  draw();
-  if (isCpuTurn()) queueCpu();
-}
-
-function chooseMove(grid, player, history) {
+function chooseMove(grid, player, history, strength = "solid") {
   const moves = validMovesOn(grid, player);
   if (!moves.length) return null;
   const key = history.join(",");
-  if (BOOK[key] != null && moves.includes(BOOK[key]) && $("strength").value !== "quick") return BOOK[key];
-  if ($("strength").value === "quick") return quickMove(grid, player, moves);
-  const depth = $("strength").value === "sharp" ? 6 : 4;
+  if (BOOK[key] != null && moves.includes(BOOK[key]) && strength !== "quick") return BOOK[key];
+  if (strength === "quick") return quickMove(grid, player, moves);
+  const depth = strength === "sharp" ? 6 : 4;
   let best = moves[0], bestScore = -Infinity;
   const ordered = orderMoves(grid, player, moves);
   for (const m of ordered) {
@@ -555,116 +199,131 @@ function cornerBonus(grid, player) {
   return score;
 }
 
-function paintDisc(el, player) {
-  const p = players[idx(player)];
-  if (p.img) {
-    el.style.backgroundImage = "url(" + p.img + ")";
-    el.textContent = "";
-  } else {
-    el.style.backgroundImage = "";
-    el.textContent = AIS[p.name];
-  }
-}
 
-function draw() {
-  const el = $("board");
-  el.innerHTML = "";
-  const human = !over && !thinking && !isCpuTurn();
-  const moves = human ? validMoves(current) : [];
-  let s = [0, 0];
-  for (let r = 0; r < SIZE; r++) {
-    for (let c = 0; c < SIZE; c++) {
-      const v = board[r][c];
-      const cell = document.createElement("button");
-      cell.type = "button";
-      cell.className = "cell";
-      const where = "row " + (r + 1) + ", column " + (c + 1);
-      if (v !== EMPTY) {
-        s[idx(v)]++;
-        const disc = document.createElement("div");
-        disc.className = "disc p" + v + (changed.has(r * SIZE + c) ? " changed" : "");
-        paintDisc(disc, v);
-        cell.appendChild(disc);
-        cell.setAttribute("aria-label", players[idx(v)].name + " disc, " + where);
-        cell.tabIndex = -1;
-      } else if (moves.includes(r * SIZE + c)) {
-        cell.classList.add("valid");
-        cell.setAttribute("aria-label", "Play " + where);
-        cell.onclick = () => makeMove(r, c);
-      } else {
-        cell.setAttribute("aria-label", "Empty, " + where);
-        cell.tabIndex = -1;
-      }
-      el.appendChild(cell);
-    }
-  }
-  changed = new Set();
-  const cpu = cpuPlayer();
-  for (const i of [0, 1]) {
-    $("score" + i).textContent = s[i];
-    paintDisc($("mini" + i), i + 1);
-    $("panel" + i).classList.toggle("active", !over && idx(current) === i);
-    $("panel" + i).classList.toggle("cpu", cpu === i + 1);
-    $("who" + i).textContent = cpu === i + 1 ? "Computer" : "You";
-    if (mode() === "hot") $("who" + i).textContent = "Player " + (i + 1);
-    $("clear" + i).hidden = !players[i].img;
-  }
-  const status = $("status");
-  status.textContent = "";
-  if (over) {
-    const result = s[0] === s[1]
-      ? "It's a draw, " + s[0] + " each."
-      : players[s[0] > s[1] ? 0 : 1].name + " wins " + Math.max(...s) + " to " + Math.min(...s) + ".";
-    status.textContent = result;
-  } else if (thinking) {
-    status.textContent = players[idx(current)].name + " is thinking";
-  } else {
-    status.textContent = players[idx(current)].name + " to move";
-    if (notice) {
-      const n = document.createElement("small");
-      n.textContent = notice;
-      status.appendChild(n);
-    }
-  }
+function initial() {
+ const grid=Array.from({length:8},()=>Array(8).fill(0));
+ grid[3][3]=2;grid[3][4]=1;grid[4][3]=1;grid[4][4]=2;return grid;
 }
-
-function setupPlayer(i) {
-  const sel = $("sel" + i);
-  for (const name of Object.keys(AIS)) {
-    const o = document.createElement("option");
-    o.value = name;
-    o.textContent = AIS[name] + "  " + name;
-    sel.appendChild(o);
-  }
-  sel.value = players[i].name;
-  sel.onchange = () => {
-    const other = 1 - i;
-    const previous = players[i].name;
-    players[i].name = sel.value;
-    if (players[other].name === sel.value) {
-      players[other].name = previous;
-      $("sel" + other).value = previous;
-    }
-    draw();
-  };
-  $("file" + i).onchange = e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => { players[i].img = reader.result; draw(); };
-    reader.readAsDataURL(file);
-    e.target.value = "";
-  };
-  $("clear" + i).onclick = () => { players[i].img = null; draw(); };
+function replay(moves) {
+ if (!Array.isArray(moves) || moves.length>60) throw Error('Invalid move list');
+ let grid=initial(),player=1,over=false,passed=0;
+ for (const move of moves) {
+  if (over || !Number.isInteger(move) || move<0 || move>63) throw Error('Invalid move');
+  const next=applyMove(grid,Math.floor(move/8),move%8,player);
+  if (!next) throw Error('Illegal move in saved game');
+  grid=next;const other=opponent(player);passed=0;
+  if(validMovesOn(grid,other).length)player=other;
+  else if(validMovesOn(grid,player).length)passed=other;
+  else over=true;
+ }
+ return {board:grid,current:player,over,passed};
 }
-
-setupPlayer(0);
-setupPlayer(1);
-$("new").onclick = startGame;
-$("mode").onchange = startGame;
-$("cpuSeat").onchange = startGame;
-$("strength").onchange = () => { if (isCpuTurn() && !thinking) queueCpu(); };
-startGame();
-</script>
-</body>
-</html>
+return {initial,replay,getFlipsOn,validMovesOn,applyMove,chooseMove,evaluate,terminal,AIS};
+})();
+if (typeof module !== 'undefined') module.exports=OthelloEngine;
+</script><script>const OTHELLO_WORKER_SOURCE = "const OthelloEngine = (() => {\nconst SIZE = 8, EMPTY = 0, P1 = 1, P2 = 2;\nconst AIS = {\n  OpenAI:  \"◎\",\n  Grok:    \"✕\",\n  Copilot: \"◈\",\n  Meta:    \"∞\",\n  Gemini:  \"✦\",\n  Claude:  \"✳\"\n};\nconst DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];\nconst WEIGHTS = [\n  [120,-20, 20,  5,  5, 20,-20,120],\n  [-20,-40, -5, -5, -5, -5,-40,-20],\n  [ 20, -5, 15,  3,  3, 15, -5, 20],\n  [  5, -5,  3,  3,  3,  3, -5,  5],\n  [  5, -5,  3,  3,  3,  3, -5,  5],\n  [ 20, -5, 15,  3,  3, 15, -5, 20],\n  [-20,-40, -5, -5, -5, -5,-40,-20],\n  [120,-20, 20,  5,  5, 20,-20,120]\n];\nconst BOOK = {\n  \"\": 19,\n  \"19\": 26,\n  \"19,26\": 37,\n  \"19,18\": 26,\n  \"19,20\": 26,\n  \"19,29\": 26\n};\n\n\nconst opponent = p => p === P1 ? P2 : P1;\nconst inside = (r,c) => r>=0 && r\u003cSIZE && c>=0 && c\u003cSIZE;\nfunction getFlipsOn(grid, row, col, player) {\n  if (grid[row][col] !== EMPTY) return [];\n  const flips = [];\n  const opp = opponent(player);\n  for (const [dr, dc] of DIRS) {\n    let r = row + dr, c = col + dc;\n    const run = [];\n    while (inside(r, c) && grid[r][c] === opp) {\n      run.push([r, c]);\n      r += dr; c += dc;\n    }\n    if (run.length && inside(r, c) && grid[r][c] === player) flips.push(...run);\n  }\n  return flips;\n}\nfunction validMovesOn(grid, player) {\n  const moves = [];\n  for (let r = 0; r \u003c SIZE; r++)\n    for (let c = 0; c \u003c SIZE; c++)\n      if (getFlipsOn(grid, r, c, player).length) moves.push(r * SIZE + c);\n  return moves;\n}\n\nfunction applyMove(grid, row, col, player) {\n  const flips = getFlipsOn(grid, row, col, player);\n  if (!flips.length) return null;\n  const next = grid.map(r => r.slice());\n  next[row][col] = player;\n  for (const [r, c] of flips) next[r][c] = player;\n  return next;\n}\n\nfunction chooseMove(grid, player, history, strength = \"solid\") {\n  const moves = validMovesOn(grid, player);\n  if (!moves.length) return null;\n  const key = history.join(\",\");\n  if (BOOK[key] != null && moves.includes(BOOK[key]) && strength !== \"quick\") return BOOK[key];\n  if (strength === \"quick\") return quickMove(grid, player, moves);\n  const depth = strength === \"sharp\" ? 6 : 4;\n  let best = moves[0], bestScore = -Infinity;\n  const ordered = orderMoves(grid, player, moves);\n  for (const m of ordered) {\n    const row = (m / SIZE) | 0, col = m % SIZE;\n    const next = applyMove(grid, row, col, player);\n    const score = -negamax(next, opponent(player), depth - 1, -Infinity, Infinity, empties(next));\n    if (score > bestScore) { bestScore = score; best = m; }\n  }\n  return best;\n}\n\nfunction quickMove(grid, player, moves) {\n  let best = moves[0], bestScore = -Infinity;\n  for (const m of moves) {\n    const row = (m / SIZE) | 0, col = m % SIZE;\n    const flips = getFlipsOn(grid, row, col, player);\n    let score = WEIGHTS[row][col] + flips.length * 2;\n    if ((row === 0 || row === 7) && (col === 0 || col === 7)) score += 80;\n    if (score > bestScore) { bestScore = score; best = m; }\n  }\n  return best;\n}\n\nfunction orderMoves(grid, player, moves) {\n  return moves.slice().sort((a, b) => {\n    const ar = (a / SIZE) | 0, ac = a % SIZE, br = (b / SIZE) | 0, bc = b % SIZE;\n    return (WEIGHTS[br][bc] + getFlipsOn(grid, br, bc, player).length) -\n           (WEIGHTS[ar][ac] + getFlipsOn(grid, ar, ac, player).length);\n  });\n}\n\nfunction empties(grid) {\n  let n = 0;\n  for (let r = 0; r \u003c SIZE; r++) for (let c = 0; c \u003c SIZE; c++) if (grid[r][c] === EMPTY) n++;\n  return n;\n}\n\nfunction negamax(grid, player, depth, alpha, beta, empty) {\n  const moves = validMovesOn(grid, player);\n  if (!moves.length) {\n    const oppMoves = validMovesOn(grid, opponent(player));\n    if (!oppMoves.length) return terminal(grid, player);\n    return -negamax(grid, opponent(player), depth, -beta, -alpha, empty);\n  }\n  if (depth \u003c= 0 || empty === 0) return evaluate(grid, player);\n  const end = empty \u003c= depth + 1;\n  const ordered = orderMoves(grid, player, moves);\n  let best = -Infinity;\n  for (const m of ordered) {\n    const row = (m / SIZE) | 0, col = m % SIZE;\n    const next = applyMove(grid, row, col, player);\n    const score = -negamax(next, opponent(player), end ? empty : depth - 1, -beta, -alpha, empty - 1);\n    if (score > best) best = score;\n    if (best > alpha) alpha = best;\n    if (alpha >= beta) break;\n  }\n  return best;\n}\n\nfunction terminal(grid, player) {\n  let me = 0, opp = 0;\n  const other = opponent(player);\n  for (let r = 0; r \u003c SIZE; r++) for (let c = 0; c \u003c SIZE; c++) {\n    if (grid[r][c] === player) me++;\n    else if (grid[r][c] === other) opp++;\n  }\n  if (me === opp) return 0;\n  return (me > opp ? 1 : -1) * (10000 + me - opp);\n}\n\nfunction evaluate(grid, player) {\n  const other = opponent(player);\n  let pos = 0, me = 0, opp = 0, frontier = 0;\n  for (let r = 0; r \u003c SIZE; r++) for (let c = 0; c \u003c SIZE; c++) {\n    const v = grid[r][c];\n    if (!v) continue;\n    const sign = v === player ? 1 : -1;\n    pos += sign * WEIGHTS[r][c];\n    if (v === player) me++; else opp++;\n    let edge = false;\n    for (const [dr, dc] of DIRS) {\n      const nr = r + dr, nc = c + dc;\n      if (inside(nr, nc) && grid[nr][nc] === EMPTY) { edge = true; break; }\n    }\n    if (edge) frontier += sign;\n  }\n  const myMoves = validMovesOn(grid, player).length;\n  const oppMoves = validMovesOn(grid, other).length;\n  const mobility = (myMoves - oppMoves) * 8;\n  const disc = me + opp > 48 ? (me - opp) * 4 : (opp - me);\n  const corners = cornerBonus(grid, player);\n  return pos + mobility - frontier * 3 + disc + corners;\n}\n\nfunction cornerBonus(grid, player) {\n  const corners = [[0,0],[0,7],[7,0],[7,7]];\n  let score = 0;\n  for (const [r, c] of corners) {\n    const v = grid[r][c];\n    if (!v) continue;\n    score += (v === player ? 25 : -25);\n  }\n  return score;\n}\n\n\nfunction initial() {\n const grid=Array.from({length:8},()=>Array(8).fill(0));\n grid[3][3]=2;grid[3][4]=1;grid[4][3]=1;grid[4][4]=2;return grid;\n}\nfunction replay(moves) {\n if (!Array.isArray(moves) || moves.length>60) throw Error('Invalid move list');\n let grid=initial(),player=1,over=false,passed=0;\n for (const move of moves) {\n  if (over || !Number.isInteger(move) || move\u003c0 || move>63) throw Error('Invalid move');\n  const next=applyMove(grid,Math.floor(move/8),move%8,player);\n  if (!next) throw Error('Illegal move in saved game');\n  grid=next;const other=opponent(player);passed=0;\n  if(validMovesOn(grid,other).length)player=other;\n  else if(validMovesOn(grid,player).length)passed=other;\n  else over=true;\n }\n return {board:grid,current:player,over,passed};\n}\nreturn {initial,replay,getFlipsOn,validMovesOn,applyMove,chooseMove,evaluate,terminal,AIS};\n})();\nif (typeof module !== 'undefined') module.exports=OthelloEngine;\n\nself.onmessage=e=>{try{const {board,current,line,strength}=e.data;self.postMessage({move:OthelloEngine.chooseMove(board,current,line,strength)});}catch(error){self.postMessage({error:error.message});}};";</script><script>(() => {
+ 'use strict';
+ const E=OthelloEngine,$=id=>document.getElementById(id),KEY='mitchell-othello-v2';
+ const defaults={mode:'cpu',cpuSeat:'2',strength:'solid',boardTheme:'forest',theme:'auto',hints:true,coords:false,sound:false,motion:true,plain:false,sel0:'OpenAI',sel1:'Grok'};
+ let prefs={...defaults},line=[],state=E.replay([]),active={mode:'cpu',cpuSeat:'2'},worker=null,timer=0,turnId=0,busy=false,hinted=null,changed=new Set(),images=[null,null],library=[],audio=null,focusIndex=19,storageWarning=false;
+ const tell=text=>{$('feedback').textContent=text;};
+ const cpu=()=>active.mode==='cpu'?Number(active.cpuSeat):0;
+ const cpuTurn=()=>!state.over&&state.current===cpu();
+ const name=p=>(p===1?'Black':'White')+(prefs.plain?'':' · '+prefs['sel'+(p-1)]);
+ const coordinate=m=>'abcdefgh'[m%8]+(Math.floor(m/8)+1);
+ function cleanSettings(raw){
+  const clean={...defaults};
+  for(const key of Object.keys(defaults)){
+   const node=$(key);if(typeof defaults[key]==='boolean'){if(typeof raw?.[key]==='boolean')clean[key]=raw[key];}
+   else if(node&&[...node.options].some(o=>o.value===raw?.[key]))clean[key]=raw[key];
+  }return clean;
+ }
+ function documentGame(){return {format:'mitchell-othello-v1',moves:line.slice(),mode:active.mode,cpuSeat:active.cpuSeat};}
+ function validateGame(raw){
+  if(!raw||raw.format!=='mitchell-othello-v1'||!['hot','cpu'].includes(raw.mode)||!['1','2'].includes(raw.cpuSeat))throw Error('This is not a supported Othello game file.');
+  E.replay(raw.moves);return {format:raw.format,moves:raw.moves.slice(),mode:raw.mode,cpuSeat:raw.cpuSeat};
+ }
+ function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify({preferences:prefs,game:documentGame(),library}));return true;}
+  catch(error){if(!storageWarning){storageWarning=true;tell('Browser storage is unavailable or full. Export a game to keep it.');}return false;}
+ }
+ function stopCpu(){turnId++;clearTimeout(timer);if(worker)worker.terminate();worker=null;busy=false;}
+ function sound(){if(!prefs.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.setValueAtTime(430,audio.currentTime);g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.1);o.start();o.stop(audio.currentTime+.1);}catch(error){}}
+ function paintDisc(node,p){node.textContent=prefs.plain?'':E.AIS[prefs['sel'+(p-1)]];node.style.backgroundImage=images[p-1]?'url("'+images[p-1]+'")':'';if(images[p-1])node.textContent='';}
+ function draw(){
+  document.documentElement.dataset.board=prefs.boardTheme;document.documentElement.dataset.ui=prefs.theme;document.documentElement.dataset.motion=prefs.motion?'on':'off';
+  const moves=E.validMovesOn(state.board,state.current),human=!state.over&&!busy&&!cpuTurn();
+  const scores=[0,0];state.board.flat().forEach(v=>{if(v)scores[v-1]++;});
+  const oldFocus=document.activeElement?.dataset?.index;
+  $('board').replaceChildren();
+  for(let m=0;m<64;m++){
+   const r=Math.floor(m/8),c=m%8,v=state.board[r][c],valid=human&&moves.includes(m),cell=document.createElement('button');
+   cell.type='button';cell.className='cell';cell.dataset.index=m;cell.tabIndex=m===focusIndex?0:-1;
+   cell.setAttribute('aria-label',coordinate(m)+': '+(v?name(v)+' disc':valid?'legal move, flips '+E.getFlipsOn(state.board,r,c,state.current).length+' discs':'empty'));
+   if(v){const disc=document.createElement('span');disc.className='disc p'+v+(prefs.motion&&changed.has(m)?' changed':'');paintDisc(disc,v);cell.append(disc);}
+   if(valid&&prefs.hints)cell.classList.add('valid');
+   if(m===hinted&&valid)cell.classList.add('valid','hinted');
+   if(line.at(-1)===m)cell.classList.add('last');
+   if(prefs.coords){const label=document.createElement('span');label.className='coordinate';label.textContent=coordinate(m);cell.append(label);}
+   cell.addEventListener('click',()=>{focusIndex=m;if(valid)move(m);else if(!busy&&!state.over)tell('Choose an empty square that traps an opposing line.');});
+   cell.addEventListener('keydown',event=>{
+    const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8};
+    if(event.key in offsets){event.preventDefault();focusIndex=(m+offsets[event.key]+64)%64;const next=$('board').querySelector('[data-index="'+focusIndex+'"]');cell.tabIndex=-1;next.tabIndex=0;next.focus();}
+   });$('board').append(cell);
+  }
+  changed.clear();
+  if(oldFocus!==undefined)$('board').querySelector('[data-index="'+focusIndex+'"]')?.focus({preventScroll:true});
+  for(let i=0;i<2;i++){$('score'+i).textContent=scores[i];$('name'+i).textContent=name(i+1);$('who'+i).textContent=active.mode==='hot'?'Player '+(i+1):cpu()===i+1?'Computer':'You';$('panel'+i).classList.toggle('active',!state.over&&state.current===i+1);paintDisc($('mini'+i),i+1);$('clear'+i).hidden=!images[i];}
+  $('status').textContent=state.over?(scores[0]===scores[1]?'A draw · '+scores[0]+' each':(scores[0]>scores[1]?'Black':'White')+' wins · '+Math.max(...scores)+'–'+Math.min(...scores)):name(state.current)+(busy?' is thinking…':' to move');
+  $('detail').textContent=state.over?'Both sides have no legal move. Start another game or save this one.':state.passed?name(state.passed)+' has no legal move; the turn passed automatically.':busy?'Local computer search. You can still use the page or undo.':moves.length+' legal '+(moves.length===1?'move':'moves')+' · '+(64-scores[0]-scores[1])+' empty squares';
+  $('move-count').textContent='Move '+(line.length+1);$('undo').disabled=!line.length;$('hint').disabled=!human;$('history').replaceChildren();
+  line.forEach((m,i)=>{const node=document.createElement('span');node.className='move';node.textContent=(i+1)+'. '+coordinate(m);$('history').append(node);});
+  $('level-note').textContent={quick:'Quick: immediate flips and square values.',solid:'Solid: four-ply search and the original endgame policy.',sharp:'Sharp: six-ply search, original opening book and endgame policy.'}[prefs.strength];
+ }
+ function move(m){
+  if(state.over)return;
+  const flips=E.getFlipsOn(state.board,Math.floor(m/8),m%8,state.current);if(!flips.length)return;
+  changed=new Set([m,...flips.map(([r,c])=>r*8+c)]);line.push(m);state=E.replay(line);hinted=null;sound();persist();draw();queueCpu();
+ }
+ function queueCpu(){
+  if(!cpuTurn())return;
+  busy=true;draw();const id=++turnId;
+  timer=setTimeout(()=>{
+   if(id!==turnId)return;
+   const fallback=()=>{if(id!==turnId)return;worker?.terminate();worker=null;busy=false;tell('Background search is unavailable; this turn uses Quick.');move(E.chooseMove(state.board,state.current,line,'quick'));};
+   try{
+    const url=URL.createObjectURL(new Blob([OTHELLO_WORKER_SOURCE],{type:'text/javascript'}));
+    try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+    worker.onmessage=event=>{if(id!==turnId)return;if(event.data.error){fallback();return;}const m=event.data.move;worker.terminate();worker=null;busy=false;if(E.validMovesOn(state.board,state.current).includes(m))move(m);else{tell('Computer returned an invalid move; no move was applied.');draw();}};
+    worker.onerror=event=>{event.preventDefault();fallback();};worker.postMessage({board:state.board,current:state.current,line,strength:prefs.strength});
+   }catch(error){fallback();}
+  },180);
+ }
+ function newGame(){
+  if(line.length&&!state.over&&!confirm('Start a new game? The current game will be replaced. Save a named copy first to keep it.'))return;
+  stopCpu();active={mode:$('mode').value,cpuSeat:$('cpuSeat').value};prefs.mode=active.mode;prefs.cpuSeat=active.cpuSeat;line=[];state=E.replay([]);hinted=null;tell('New game. Black plays first.');persist();draw();queueCpu();
+ }
+ function loadGame(raw){const valid=validateGame(raw);stopCpu();line=valid.moves;active={mode:valid.mode,cpuSeat:valid.cpuSeat};$('mode').value=active.mode;$('cpuSeat').value=active.cpuSeat;state=E.replay(line);hinted=null;persist();draw();queueCpu();}
+ function renderLibrary(){
+  $('library').replaceChildren();for(const game of library){const li=document.createElement('li');li.className='library-item';const title=document.createElement('span');title.textContent=game.name;const actions=document.createElement('span'),open=document.createElement('button'),remove=document.createElement('button');open.textContent='Open';open.setAttribute('aria-label','Open '+game.name);open.onclick=()=>{if(line.length&&!confirm('Replace the current game with '+game.name+'?'))return;try{loadGame(game.game);tell('Opened '+game.name);}catch(error){tell(error.message);}};remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+game.name);remove.onclick=()=>{if(!confirm('Delete saved game '+game.name+'?'))return;library=library.filter(x=>x.id!==game.id);persist();renderLibrary();};actions.append(open,remove);li.append(title,actions);$('library').append(li);}
+ }
+ for(let i=0;i<2;i++){
+  for(const [key,symbol]of Object.entries(E.AIS)){$('sel'+i).append(new Option(symbol+' '+key,key));}
+  $('file'+i).onchange=event=>{const file=event.target.files[0];event.target.value='';if(!file)return;if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)||file.size>5*1024*1024){tell('Choose a PNG, JPEG, WebP or GIF under 5 MB.');return;}const reader=new FileReader();reader.onload=()=>{images[i]=reader.result;draw();tell('Your image stays in this tab; it is not uploaded or included in saved games.');};reader.onerror=()=>tell('The image could not be read.');reader.readAsDataURL(file);};$('clear'+i).onclick=()=>{images[i]=null;draw();};
+ }
+ let restored=false;
+ try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw){prefs=cleanSettings(raw.preferences);library=(Array.isArray(raw.library)?raw.library:[]).slice(0,20).filter(item=>{try{return typeof item.name==='string'&&item.name.length<=50&&typeof item.id==='string'&&!!validateGame(item.game);}catch(error){return false;}});if(raw.game){const game=validateGame(raw.game);line=game.moves;active={mode:game.mode,cpuSeat:game.cpuSeat};state=E.replay(line);restored=true;}}}catch(error){tell('A saved game could not be restored. A new game is ready.');}
+ for(const key of Object.keys(defaults)){
+  const node=$(key);if(typeof defaults[key]==='boolean')node.checked=prefs[key];else node.value=prefs[key];
+  node.addEventListener('change',()=>{prefs[key]=node.type==='checkbox'?node.checked:node.value;if(key==='mode'||key==='cpuSeat'){tell('Start a new game to apply the mode or colour change.');persist();return;}if(key==='strength'&&busy)tell('The new level applies on the next computer turn.');persist();draw();});
+ }
+ if(restored){$('mode').value=active.mode;$('cpuSeat').value=active.cpuSeat;}
+ $('undo').onclick=()=>{stopCpu();do{if(!line.length)break;const mover=E.replay(line.slice(0,-1)).current;line.pop();if(active.mode==='hot'||mover!==cpu())break;}while(line.length);state=E.replay(line);hinted=null;persist();draw();tell('Turn undone.');queueCpu();};
+ $('hint').onclick=()=>{if(busy||cpuTurn()||state.over)return;hinted=E.chooseMove(state.board,state.current,line,'quick');draw();tell('Try '+coordinate(hinted)+'. A quick suggestion based on square value and immediate flips.');};
+ $('new').onclick=newGame;
+ $('save').onclick=()=>{const label=$('save-name').value.trim()||'Game '+(library.length+1);if(library.length>=20){tell('Your library has 20 games. Export or delete a copy before adding another.');return;}const item={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),name:label,game:documentGame()};library.push(item);if(!persist()){library.pop();return;}renderLibrary();tell('Saved '+label+' in this browser.');};
+ $('export').onclick=()=>{const blob=new Blob([JSON.stringify(documentGame(),null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mitchell-othello.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ $('import').onchange=async event=>{const file=event.target.files[0];event.target.value='';if(!file)return;if(file.size>50000){tell('That game file is too large.');return;}try{const valid=validateGame(JSON.parse(await file.text()));if(line.length&&!confirm('Replace the current game with the imported game?'))return;loadGame(valid);tell('Imported and checked every move.');}catch(error){tell('Import refused: '+error.message);}};
+ renderLibrary();draw();queueCpu();
+})();
+</script></body></html>
