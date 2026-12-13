@@ -2,7 +2,13 @@
 
 # AI Othello
 
-**[Play in your browser](https://mitchell-d00.github.io/AI-Othello/)**
+**[Play Othello in your browser](https://mitchell-d00.github.io/AI-Othello/)**
+
+**Publication check · 13 December 2026:** the public site still served the earlier
+build after the new Pages deployment timed out and its retry failed. The
+modernized game below is merged and tested; [download its single HTML file](https://raw.githubusercontent.com/mitchell-d00/AI-Othello/e6913d3e194d9035d00f17c8a06b11b859e40cbe/index.html)
+to use that build while publication is unresolved.
+[Deployment and test record](validation/publication-20261213/SCOPE.md).
 
 A complete Othello table in one small, offline-capable HTML file. Play a friend
 or the local computer, choose your own tokens and colours, and keep a game library.
@@ -31,7 +37,7 @@ under MIT. Other rooms in the library:
 [Chess](https://mitchell-d00.github.io/Mitchell-D-Chess-/),
 [Vegas Baby](https://mitchell-d00.github.io/Vegas-Baby/),
 [Puzzle Parlour](https://mitchell-d00.github.io/Puzzle-Parlour/),
-and [Mitchell D Checkers](https://github.com/mitchell-d00/Mitchell-D-Checkers).
+and [Checkers, Tic-tac-toe and Chinese checkers](https://mitchell-d00.github.io/Mitchell-D-Checkers/).
 
 ## Play and keep a copy
 

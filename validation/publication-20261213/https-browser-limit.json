@@ -1,0 +1,3 @@
+{
+  "exception": "Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://mitchell-d00.github.io/AI-Othello/\nCall log:\n  - navigating to \"https://mitchell-d00.github.io/AI-Othello/\", waiting until \"load\"\n"
+}

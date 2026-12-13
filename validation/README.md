@@ -48,3 +48,11 @@ Final source qualification repeated the expanded suite with the same 96/96 asser
 Actual Chromium touch emulation passed 4/4 checks for a legal tap, undo, a hint
 and no script errors at 390 CSS pixels. Raw output and screenshot are in
 `touch-first/`. This is distinct from physical iPad hardware testing.
+
+## Publication follow-up
+
+The latest replay passed 7 native groups, 96 browser checks and 4 touch checks.
+The initial Pages deployment timed out and its retry failed; the public site
+still served the earlier HTML at the retained readback. See
+[publication follow-up](publication-20261213/SCOPE.md) for logs and exact hashes.
+This records a hosting failure separately from application qualification.

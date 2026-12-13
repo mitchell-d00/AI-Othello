@@ -1,0 +1,46 @@
+deploy	Deploy to GitHub Pages	﻿2026-12-13T20:17:32.2507660Z ##[group]Run actions/deploy-pages@v5
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2508382Z with:
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2511487Z   token: ***
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2511878Z   timeout: 600000
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2512251Z   error_count: 10
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2512620Z   reporting_interval: 5000
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2513038Z   artifact_name: github-pages
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2513450Z   preview: false
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:32.2513923Z ##[endgroup]
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.2400491Z (node:2070) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.2402629Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.3408493Z Fetching artifact metadata for "github-pages" in this workflow run
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.4458842Z Found 1 artifact(s)
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.4906788Z Creating Pages deployment with payload:
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.4908393Z {
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.4909495Z 	"artifact_id": 16694346486,
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.4910966Z 	"pages_build_version": "e6913d3e194d9035d00f17c8a06b11b859e40cbe",
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.5034922Z 	"oidc_token": "***"
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:33.5036019Z }
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:34.0392596Z Created deployment for e6913d3e194d9035d00f17c8a06b11b859e40cbe, ID: e6913d3e194d9035d00f17c8a06b11b859e40cbe
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:38.9831904Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:39.2862635Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:45.5827542Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:45.8316117Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:57.6527071Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:17:58.1040213Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:18:18.1911590Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:18:18.5262397Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:18:42.9671633Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:18:43.2372782Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:19:10.6924741Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:19:10.9825836Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:19:43.8974683Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:19:44.1538317Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:20:16.3114580Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:20:16.5783359Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:20:47.1099878Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:20:47.3836185Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:21:22.1557403Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:21:22.4224399Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:21:47.8158393Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:21:48.1613328Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:22:13.0500348Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:22:13.3335681Z Current status: deployment_queued
+deploy	Deploy to GitHub Pages	2026-12-13T20:22:48.6638175Z Getting Pages deployment status...
+deploy	Deploy to GitHub Pages	2026-12-13T20:22:48.9388535Z ##[error]Deployment failed, try again later.

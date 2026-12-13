@@ -1,0 +1,15 @@
+✔ Chess palettes include its ten exact board pairs and seven piece sets (3.196271ms)
+✔ every piece palette receives a high-contrast black or white outline (0.911323ms)
+✔ opening, flips and occupied/illegal squares (10.056684ms)
+✔ one placement flips all eight bounded rays (0.409913ms)
+✔ saved games reject nonmoves, illegal moves and excess length (2.026971ms)
+✔ 64 seeded full playouts conserve discs, pass legally and finish honestly (927.710284ms)
+✔ all three original levels return legal opening and early-game moves (36.06549ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1156.798468
